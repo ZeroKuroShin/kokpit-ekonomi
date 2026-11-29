@@ -1,0 +1,10 @@
+{
+  "last_manual_check": "2026-11-29",
+  "pdb_3q": [5.11, 5.05, 5.04],
+  "pdb_release_date": "2026-11-05",
+  "inflasi_yoy": 2.65,
+  "inflasi_release_date": "2026-11-02",
+  "bi_rate_fallback_3m": [6.00, 6.00, 5.75],
+  "foreign_net_4w_triliun": -4.20,
+  "foreign_period_note": "Akumulasi 4 minggu terakhir (Data BEI / Stockbit)"
+}
