@@ -28,7 +28,8 @@ def load_manual_macro():
 def fetch_bps_indicator(var_id, fallback_values, fallback_date, label):
     """Menarik data resmi dari Web API BPS; jika gagal/kosong, gunakan data terverifikasi dari manual_macro.json."""
     if BPS_API_KEY:
-        url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var_id}/key/{BPS_API_KEY}/"
+        url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var_id}/turvar/0/key/{BPS_API_KEY}/"
+        
         try:
             resp = requests.get(url, timeout=12).json()
             if resp.get("status") == "OK" and "datacontent" in resp:
@@ -93,7 +94,7 @@ def get_market_data():
 def evaluate_macro(manual):
     """Indikator #1, #2, #3, #5"""
     pdb_3q, pdb_src, pdb_date = fetch_bps_indicator(104, manual["pdb_3q"], manual["pdb_release_date"], "PDB")
-    inf_3m, inf_src, inf_date = fetch_bps_indicator(192, [2.80, 2.72, manual["inflasi_yoy"]], manual["inflasi_release_date"], "Inflasi")
+    inf_3m, inf_src, inf_date = fetch_bps_indicator(2249, [2.80, 2.72, manual["inflasi_yoy"]], manual["inflasi_release_date"], "Inflasi")
     inflasi_yoy = inf_3m[-1]
 
     bi_rate_3m, bi_src, bi_date = fetch_bi_rate_fred(manual["bi_rate_fallback_3m"])
