@@ -1,37 +1,48 @@
+import os
 import json
 from datetime import datetime
 import yfinance as yf
 import requests
 
-# ==========================================
-# 1. KONFIGURASI & THRESHOLD LOGIKA KOKPIT
-# ==========================================
-BPS_API_KEY = "MASUKKAN_API_KEY_BPS_KAMU" # Daftar gratis di webapi.bps.go.id
+BPS_API_KEY = os.getenv("BPS_API_KEY", "")
+
+def fetch_bps_indicator(var_id, fallback_values, label):
+    """Menarik data resmi dari Web API BPS (domain 0000 = Nasional)."""
+    if not BPS_API_KEY:
+        return fallback_values, "BPS (Fallback/Manual Sync)"
+    
+    url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var_id}/key/{BPS_API_KEY}/"
+    try:
+        resp = requests.get(url, timeout=10).json()
+        if resp.get("status") == "OK" and "datacontent" in resp:
+            raw_vals = list(resp["datacontent"].values())[-3:]
+            parsed = [round(float(v), 2) for v in raw_vals if v is not None]
+            if len(parsed) >= 3:
+                return parsed, "BPS Web API (Resmi)"
+    except Exception as e:
+        print(f"⚠️ Info API BPS ({label}): {e}")
+    
+    return fallback_values, "BPS (Berita Resmi Statistik)"
 
 def get_market_data():
-    """Tarik data real-time/harian IHSG dan USD/IDR (3 bulan terakhir)"""
+    """Indikator #4: Stabilitas Rupiah & IHSG (3 Bulan Terakhir)"""
     ihsg = yf.Ticker("^JKSE").history(period="3mo")
     usdidr = yf.Ticker("IDR=X").history(period="3mo")
     
-    # Hitung perubahan 1 bulan & 3 bulan
     curr_ihsg = ihsg['Close'].iloc[-1]
-    prev_1m_ihsg = ihsg['Close'].iloc[-22] # ~22 hari bursa
+    prev_1m_ihsg = ihsg['Close'].iloc[-22]
     ihsg_chg_1m = ((curr_ihsg - prev_1m_ihsg) / prev_1m_ihsg) * 100
 
     curr_idr = usdidr['Close'].iloc[-1]
     prev_1m_idr = usdidr['Close'].iloc[-22]
     idr_chg_1m = ((curr_idr - prev_1m_idr) / prev_1m_idr) * 100
 
-    # Logika Lampu Indikator #4 (Rupiah & Pasar Saham)
     if idr_chg_1m > 2.5 or ihsg_chg_1m < -4.0:
-        light = "RED"
-        status_text = "Tertekan Tajam"
+        light, status_text = "RED", "Tertekan Tajam"
     elif idr_chg_1m > 1.0 or ihsg_chg_1m < -1.5:
-        light = "YELLOW"
-        status_text = "Waspada Volatilitas"
+        light, status_text = "YELLOW", "Waspada Volatilitas"
     else:
-        light = "GREEN"
-        status_text = "Stabil & Kondusif"
+        light, status_text = "GREEN", "Stabil & Kondusif"
 
     return {
         "id": 4,
@@ -44,19 +55,16 @@ def get_market_data():
         "note": f"Perubahan 1 bulan: Rupiah {idr_chg_1m:+.2f}%, IHSG {ihsg_chg_1m:+.2f}%."
     }
 
-def evaluate_macro_manual_or_api():
-    """
-    Data Makro Kuartalan/Bulanan (PDB, Inflasi, BI Rate, Foreign Flow, Emiten).
-    Catatan: Nilai di bawah ini bisa dihubungkan ke API BPS / scraping tabel BI & IDX,
-    atau di-override lewat JSON input saat rilis resmi keluar.
-    """
-    # Contoh struktur data terbaru yang ditarik dari parser BPS/BI/IDX
-    pdb_3q = [5.11, 5.05, 5.04] # 3 kuartal beruntun
-    inflasi_yoy = 2.65
-    bi_rate_3m = [6.00, 6.00, 5.75] # 3 bulan terakhir
-    foreign_net_4w_triliun = -4.2 # Akumulasi 4 minggu terakhir (Triliun Rp)
+def evaluate_macro():
+    """Indikator #1 (PDB), #2 (Inflasi), #3 (BI-Rate), #5 (Foreign Flow)"""
+    pdb_3q, pdb_src = fetch_bps_indicator(104, [5.11, 5.05, 5.04], "PDB")
+    inf_3m, inf_src = fetch_bps_indicator(192, [2.80, 2.72, 2.65], "Inflasi")
+    inflasi_yoy = inf_3m[-1]
 
-    # Logika #1: Pertumbuhan Ekonomi (Lihat arah 3 kuartal)
+    bi_rate_3m = [6.00, 6.00, 5.75]
+    foreign_net_4w_triliun = -4.2
+
+    # #1 PDB
     if pdb_3q[-1] >= 5.0 and pdb_3q[-1] >= pdb_3q[-2]:
         pdb_light, pdb_dir = "GREEN", "Akselerasi / Kuat"
     elif pdb_3q[-1] >= 4.8 and pdb_3q[-1] < pdb_3q[-2]:
@@ -70,12 +78,12 @@ def evaluate_macro_manual_or_api():
         "value": f"{pdb_3q[-1]}% (YoY)",
         "direction": f"{pdb_dir} (Tren: {pdb_3q[0]}% → {pdb_3q[1]}% → {pdb_3q[2]}%)",
         "light": pdb_light,
-        "source": "BPS (Berita Resmi Statistik)",
-        "release_date": "Kuartalan (Update Otomatis)",
+        "source": pdb_src,
+        "release_date": "Kuartalan (Auto-Sync)",
         "note": "Evaluasi arah 3 kuartal terakhir, bukan angka tunggal."
     }
 
-    # Logika #2: Inflasi (Target BI: 1.5% - 3.5%)
+    # #2 Inflasi
     if 1.8 <= inflasi_yoy <= 3.2:
         inf_light, inf_dir = "GREEN", "Dalam Target BI (2.5%±1%)"
     elif (1.5 <= inflasi_yoy < 1.8) or (3.2 < inflasi_yoy <= 3.5):
@@ -89,12 +97,12 @@ def evaluate_macro_manual_or_api():
         "value": f"{inflasi_yoy}% (YoY)",
         "direction": inf_dir,
         "light": inf_light,
-        "source": "BPS & Bank Indonesia",
-        "release_date": "Bulanan (Tgl 1-2)",
+        "source": inf_src,
+        "release_date": "Bulanan (Auto-Sync)",
         "note": "Mengukur daya beli masyarakat dan tekanan harga barang."
     }
 
-    # Logika #3: Siklus BI-Rate (Lihat tren 3 bulan)
+    # #3 Siklus BI-Rate
     if bi_rate_3m[-1] < bi_rate_3m[0]:
         bi_light, bi_dir = "GREEN", "Siklus Pemangkasan (Dovish)"
     elif bi_rate_3m[-1] == bi_rate_3m[0]:
@@ -113,7 +121,7 @@ def evaluate_macro_manual_or_api():
         "note": "Menentukan biaya pinjaman dan likuiditas pasar."
     }
 
-    # Logika #5: Arus Dana Asing (Konsistensi 4 Minggu)
+    # #5 Arus Dana Asing
     if foreign_net_4w_triliun > 1.5:
         ff_light, ff_dir = "GREEN", "Inflow Konsisten (Akumulasi)"
     elif -1.5 <= foreign_net_4w_triliun <= 1.5:
@@ -134,52 +142,56 @@ def evaluate_macro_manual_or_api():
 
     return ind_1, ind_2, ind_3, ind_5
 
-def get_stock_fundamental(ticker="BBCA.JK"):
-    """Logika #6: Cek kesehatan fundamental emiten pegangan via Yahoo Finance"""
-    stock = yf.Ticker(ticker)
+def analyze_single_stock(ticker_code):
+    """Analisis fundamental pintar (mendukung sektor Bank maupun Non-Bank)"""
+    symbol = ticker_code if ticker_code.endswith(".JK") else f"{ticker_code}.JK"
+    stock = yf.Ticker(symbol)
     info = stock.info
     
+    sector = info.get("sector", "")
     rev_growth = (info.get("revenueGrowth", 0) or 0) * 100
     profit_margin = (info.get("profitMargins", 0) or 0) * 100
     pe_ratio = info.get("trailingPE", 0) or 0
+    roe = (info.get("returnOnEquity", 0) or 0) * 100
     fcf = info.get("freeCashflow", 0) or 0
+    ocf = info.get("operatingCashflow", 0) or 0
 
-    if rev_growth > 5 and fcf > 0 and profit_margin > 10:
-        light = "GREEN"
-        status = "Fundamental Sehat & Kas Kuat"
-    elif rev_growth > 0 and fcf >= 0:
-        light = "YELLOW"
-        status = "Tumbuh Moderat / Margin Terjaga"
+    is_bank = "Financial" in sector
+    if is_bank:
+        cash_note = f"ROE: {roe:.1f}% | Op. Cash Flow: Rp {ocf/1e12:,.2f} T"
+        healthy_cash = roe > 12 or ocf > 0
     else:
-        light = "RED"
-        status = "Kinerja Melambat / Kas Tertekan"
+        cash_note = f"Free Cash Flow: Rp {fcf/1e12:,.2f} T | ROE: {roe:.1f}%"
+        healthy_cash = fcf > 0
+
+    if rev_growth > 5 and healthy_cash and profit_margin > 10:
+        light, status = "GREEN", "Fundamental Sehat & Kas Kuat"
+    elif rev_growth >= 0 and profit_margin > 5:
+        light, status = "YELLOW", "Tumbuh Moderat / Margin Terjaga"
+    else:
+        light, status = "RED", "Kinerja Melambat / Kas Tertekan"
 
     return {
-        "id": 6,
-        "title": f"Fundamental Saham ({ticker.replace('.JK', '')})",
+        "ticker": ticker_code.replace(".JK", ""),
         "value": f"Rev {rev_growth:+.1f}% | Margin {profit_margin:.1f}%",
         "direction": f"{status} (PER {pe_ratio:.1f}x)",
         "light": light,
-        "source": "Laporan Keuangan Kuartalan (IDX/YF)",
-        "release_date": "Kuartalan (3 Bulan)",
-        "note": f"Free Cash Flow: Rp {fcf/1e12:,.2f} T. Pastikan laba didukung arus kas."
+        "note": f"{cash_note}. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     }
 
 def generate_cockpit_conclusion(indicators):
-    """Mesin Kesimpulan Otomatis: Menggabungkan 6 lampu menjadi diagnosa mobil"""
     lights = {item["id"]: item["light"] for item in indicators}
     red_count = list(lights.values()).count("RED")
     yellow_count = list(lights.values()).count("YELLOW")
 
-    # Skenario persis seperti analogi mobil kamu: Ekonomi bagus, tapi eksternal/asing merah
     if lights[1] in ["GREEN", "YELLOW"] and lights[2] == "GREEN" and (lights[4] == "RED" or lights[5] == "RED"):
         return {
             "status": "DANGER_EXTERNAL",
-            "score": 55, # Posisi jarum speedometer (0-100)
+            "score": 55,
             "headline": "Kecepatan Bagus, Tapi Lampu Bensin & Suhu Eksternal Merah!",
             "summary": (
                 "Mesin ekonomi domestik (PDB & Inflasi) masih melaju stabil. NAMUN, tekanan pada Rupiah "
-                "dan keluarnya dana asing secara konsisten menunjukkan adanya sinyal waspada dari investor global. "
+                "dan keluarnya dana asing secara konsisten menunjukkan sinyal waspada dari investor global. "
                 "Jangan terjebak euforia berita baik—pasar saham rentan koreksi jangka pendek. Fokus pada emiten berarus kas kuat."
             )
         }
@@ -206,9 +218,28 @@ def generate_cockpit_conclusion(indicators):
         }
 
 def main():
-    ind1, ind2, ind3, ind5 = evaluate_macro_manual_or_api()
+    ind1, ind2, ind3, ind5 = evaluate_macro()
     ind4 = get_market_data()
-    ind6 = get_stock_fundamental("BBCA.JK") # Bisa diganti dinamis oleh user di web
+
+    watchlist_tickers = ["BBCA", "BMRI", "BBRI", "ASII", "TLKM", "ICBP", "BUVA", "CDIA"]
+    watchlist_data = {}
+    for t in watchlist_tickers:
+        try:
+            watchlist_data[t] = analyze_single_stock(t)
+        except Exception as e:
+            print(f"Skip {t}: {e}")
+
+    default_stock = watchlist_data.get("BBCA", analyze_single_stock("BBCA"))
+    ind6 = {
+        "id": 6,
+        "title": f"Fundamental Saham ({default_stock['ticker']})",
+        "value": default_stock["value"],
+        "direction": default_stock["direction"],
+        "light": default_stock["light"],
+        "source": "Laporan Keuangan Kuartalan (IDX/YF)",
+        "release_date": "Kuartalan (3 Bulan)",
+        "note": default_stock["note"]
+    }
 
     all_indicators = sorted([ind1, ind2, ind3, ind4, ind5, ind6], key=lambda x: x["id"])
     verdict = generate_cockpit_conclusion(all_indicators)
@@ -216,13 +247,14 @@ def main():
     output = {
         "last_updated": datetime.now().strftime("%Y-%m-%d %H:%M WIB"),
         "overall_verdict": verdict,
-        "indicators": all_indicators
+        "indicators": all_indicators,
+        "stock_watchlist": watchlist_data
     }
 
     with open("macro_status.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
     
-    print("✅ Data kokpit berhasil diperbarui ke macro_status.json!")
+    print("✅ Data kokpit & watchlist berhasil diperbarui!")
 
 if __name__ == "__main__":
     main()

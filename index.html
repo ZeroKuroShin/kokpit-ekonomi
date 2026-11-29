@@ -45,9 +45,8 @@
           </div>
         </div>
 
-        <!-- Warning Cluster Strip (Lampu Peringatan Utama) -->
+        <!-- Warning Cluster Strip -->
         <div id="warning-strip" class="mt-5 flex items-center gap-3 bg-slate-950 px-4 py-2 rounded-full border border-slate-800">
-          <!-- Diisi otomatis via JS -->
         </div>
       </div>
 
@@ -86,13 +85,13 @@
       </div>
 
       <div id="indicators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Kartu 1 - 6 dirender otomatis dari macro_status.json -->
       </div>
     </section>
   </div>
 
   <script>
     let gaugeChart = null;
+    let globalData = null;
 
     const lightStyles = {
       GREEN: {
@@ -119,9 +118,9 @@
       const ctx = document.getElementById("speedometerChart").getContext("2d");
       if (gaugeChart) gaugeChart.destroy();
 
-      let needleColor = "#10b981"; // Hijau
-      if (score < 45) needleColor = "#f43f5e"; // Merah
-      else if (score < 75) needleColor = "#f59e0b"; // Kuning
+      let needleColor = "#10b981";
+      if (score < 45) needleColor = "#f43f5e";
+      else if (score < 75) needleColor = "#f59e0b";
 
       gaugeChart = new Chart(ctx, {
         type: "doughnut",
@@ -146,65 +145,91 @@
       document.getElementById("gauge-score").textContent = score;
     }
 
+    function changeStock(ticker) {
+      if (!globalData || !globalData.stock_watchlist || !globalData.stock_watchlist[ticker]) return;
+      const s = globalData.stock_watchlist[ticker];
+      const idx6 = globalData.indicators.findIndex(i => i.id === 6);
+      if (idx6 !== -1) {
+        globalData.indicators[idx6] = {
+          ...globalData.indicators[idx6],
+          title: `Fundamental Saham (${s.ticker})`,
+          value: s.value,
+          direction: s.direction,
+          light: s.light,
+          note: s.note
+        };
+        renderCards(globalData);
+      }
+    }
+
+    function renderCards(data) {
+      const strip = document.getElementById("warning-strip");
+      strip.innerHTML = data.indicators.map(ind => {
+        const st = lightStyles[ind.light] || lightStyles.YELLOW;
+        return `
+          <div class="flex items-center gap-1.5" title="${ind.title}: ${st.label}">
+            <span class="w-2.5 h-2.5 rounded-full ${st.dot}"></span>
+            <span class="text-[11px] font-mono text-slate-400">#${ind.id}</span>
+          </div>
+        `;
+      }).join("");
+
+      const grid = document.getElementById("indicators-grid");
+      grid.innerHTML = data.indicators.map(ind => {
+        const st = lightStyles[ind.light] || lightStyles.YELLOW;
+        const stockSelector = (ind.id === 6 && data.stock_watchlist) ? `
+          <select onchange="changeStock(this.value)" class="mt-1 mb-2 bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1 focus:outline-none focus:border-sky-500">
+            ${Object.keys(data.stock_watchlist).map(t =>
+              `<option value="${t}" ${ind.title.includes(t) ? 'selected' : ''}>Cek Emiten: ${t}</option>`
+            ).join("")}
+          </select>
+        ` : "";
+
+        return `
+          <div class="bg-slate-900/90 border ${st.border} rounded-xl p-5 flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="text-xs font-mono text-slate-400">INDIKATOR 0${ind.id}</span>
+                <div class="flex items-center gap-2 px-2 py-0.5 rounded-full border text-[11px] font-semibold ${st.badge}">
+                  <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+                  ${st.label}
+                </div>
+              </div>
+
+              <h4 class="text-base font-bold text-white mb-1">${ind.title}</h4>
+              ${stockSelector}
+              <div class="text-2xl font-extrabold text-sky-400 tracking-tight mb-1">${ind.value}</div>
+              <div class="text-xs font-medium text-slate-300 mb-3">${ind.direction}</div>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">${ind.note}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 flex flex-col gap-0.5">
+              <span>Sumber: <strong class="text-slate-400 font-medium">${ind.source}</strong></span>
+              <span>Rilis: ${ind.release_date}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function loadDashboard() {
       try {
-        // Tambahkan timestamp agar browser tidak menyimpan cache lama
         const res = await fetch(`./macro_status.json?t=${new Date().getTime()}`);
         if (!res.ok) throw new Error("Gagal membaca macro_status.json");
         const data = await res.json();
+        globalData = data;
 
         document.getElementById("last-updated").textContent = data.last_updated;
         document.getElementById("verdict-headline").textContent = data.overall_verdict.headline;
         document.getElementById("verdict-summary").textContent = data.overall_verdict.summary;
 
         renderSpeedometer(data.overall_verdict.score || 60);
-
-        // Render lampu peringatan mini di bawah speedometer
-        const strip = document.getElementById("warning-strip");
-        strip.innerHTML = data.indicators.map(ind => {
-          const st = lightStyles[ind.light] || lightStyles.YELLOW;
-          return `
-            <div class="flex items-center gap-1.5" title="${ind.title}: ${st.label}">
-              <span class="w-2.5 h-2.5 rounded-full ${st.dot}"></span>
-              <span class="text-[11px] font-mono text-slate-400">#${ind.id}</span>
-            </div>
-          `;
-        }).join("");
-
-        // Render 6 kartu indikator
-        const grid = document.getElementById("indicators-grid");
-        grid.innerHTML = data.indicators.map(ind => {
-          const st = lightStyles[ind.light] || lightStyles.YELLOW;
-          return `
-            <div class="bg-slate-900/90 border ${st.border} rounded-xl p-5 flex flex-col justify-between transition">
-              <div>
-                <div class="flex items-start justify-between gap-2 mb-3">
-                  <span class="text-xs font-mono text-slate-400">INDIKATOR 0${ind.id}</span>
-                  <div class="flex items-center gap-2 px-2 py-0.5 rounded-full border text-[11px] font-semibold ${st.badge}">
-                    <span class="w-2 h-2 rounded-full ${st.dot}"></span>
-                    ${st.label}
-                  </div>
-                </div>
-
-                <h4 class="text-base font-bold text-white mb-1">${ind.title}</h4>
-                <div class="text-2xl font-extrabold text-sky-400 tracking-tight mb-1">${ind.value}</div>
-                <div class="text-xs font-medium text-slate-300 mb-3">${ind.direction}</div>
-                <p class="text-xs text-slate-400 leading-relaxed mb-4">${ind.note}</p>
-              </div>
-
-              <div class="pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 flex flex-col gap-0.5">
-                <span>Sumber: <strong class="text-slate-400 font-medium">${ind.source}</strong></span>
-                <span>Rilis: ${ind.release_date}</span>
-              </div>
-            </div>
-          `;
-        }).join("");
-
+        renderCards(data);
       } catch (err) {
         console.error(err);
         document.getElementById("verdict-headline").textContent = "Error Membaca Data JSON";
         document.getElementById("verdict-summary").textContent =
-          "Pastikan membuka index.html menggunakan Live Server di VS Code (bukan klik dua kali file HTML secara langsung).";
+          "Pastikan membuka index.html menggunakan Live Server atau melalui link GitHub Pages.";
       }
     }
 

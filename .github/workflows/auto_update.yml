@@ -27,6 +27,8 @@ jobs:
           pip install yfinance requests
 
       - name: 4. Jalankan Skrip Kokpit
+        env:
+          BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
         run: |
           python update_kokpit.py
 
