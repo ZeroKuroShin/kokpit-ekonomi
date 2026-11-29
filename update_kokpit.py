@@ -144,6 +144,28 @@ def evaluate_macro():
 
 def analyze_single_stock(ticker_code):
     """Analisis fundamental pintar (mendukung sektor Bank maupun Non-Bank)"""
+    if ticker_code == "IHSG":
+        hist = yf.Ticker("^JKSE").history(period="3mo")
+        curr = hist['Close'].iloc[-1]
+        prev_3m = hist['Close'].iloc[0]
+        ma50 = hist['Close'].tail(50).mean()
+        chg_3m = ((curr - prev_3m) / prev_3m) * 100
+
+        if curr > ma50 and chg_3m > 2:
+            light, status = "GREEN", "Uptrend (Di Atas MA-50)"
+        elif curr >= ma50 or chg_3m >= -2:
+            light, status = "YELLOW", "Konsolidasi / Sideways"
+        else:
+            light, status = "RED", "Downtrend (Di Bawah MA-50)"
+
+        return {
+            "ticker": "IHSG",
+            "value": f"{curr:,.0f} ({chg_3m:+.1f}% 3B)",
+            "direction": f"{status} | MA-50: {ma50:,.0f}",
+            "light": light,
+            "note": "Tolok ukur tren indeks pasar gabungan selama 3 bulan terakhir (bukan fundamental emiten tunggal)."
+        }
+    
     symbol = ticker_code if ticker_code.endswith(".JK") else f"{ticker_code}.JK"
     stock = yf.Ticker(symbol)
     info = stock.info
@@ -221,7 +243,7 @@ def main():
     ind1, ind2, ind3, ind5 = evaluate_macro()
     ind4 = get_market_data()
 
-    watchlist_tickers = ["BBCA", "BMRI", "BBRI", "ASII", "TLKM", "ICBP", "BUVA", "CDIA"]
+    watchlist_tickers = ["IHSG", "BBCA", "BMRI", "BBRI", "ASII", "TLKM", "VKTR", "BUVA", "CDIA", "BREN", "BRPT", "DEWA", "BIPI", "PTRO", "TPIA", "BUMI", "BRMS", "AADI", "ADRO", "CUAN", "INET"]
     watchlist_data = {}
     for t in watchlist_tickers:
         try:
