@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-11-29 14:13 WIB",
+  "last_updated": "2026-11-29 14:35 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
     "headline": "Kecepatan Bagus, Tapi Lampu Bensin & Suhu Eksternal Merah!",
-    "summary": "Mesin ekonomi domestik (PDB & Inflasi) masih melaju stabil. NAMUN, tekanan pada Rupiah dan keluarnya dana asing secara konsisten menunjukkan adanya sinyal waspada dari investor global. Jangan terjebak euforia berita baik—pasar saham rentan koreksi jangka pendek. Fokus pada emiten berarus kas kuat."
+    "summary": "Mesin ekonomi domestik (PDB & Inflasi) masih melaju stabil. NAMUN, tekanan pada Rupiah dan keluarnya dana asing secara konsisten menunjukkan sinyal waspada dari investor global. Jangan terjebak euforia berita baik—pasar saham rentan koreksi jangka pendek. Fokus pada emiten berarus kas kuat."
   },
   "indicators": [
     {
@@ -14,7 +14,7 @@
       "direction": "Melambat Terkendali (Tren: 5.11% → 5.05% → 5.04%)",
       "light": "YELLOW",
       "source": "BPS (Berita Resmi Statistik)",
-      "release_date": "Kuartalan (Update Otomatis)",
+      "release_date": "Kuartalan (Auto-Sync)",
       "note": "Evaluasi arah 3 kuartal terakhir, bukan angka tunggal."
     },
     {
@@ -23,8 +23,8 @@
       "value": "2.65% (YoY)",
       "direction": "Dalam Target BI (2.5%±1%)",
       "light": "GREEN",
-      "source": "BPS & Bank Indonesia",
-      "release_date": "Bulanan (Tgl 1-2)",
+      "source": "BPS (Berita Resmi Statistik)",
+      "release_date": "Bulanan (Auto-Sync)",
       "note": "Mengukur daya beli masyarakat dan tekanan harga barang."
     },
     {
@@ -61,11 +61,69 @@
       "id": 6,
       "title": "Fundamental Saham (BBCA)",
       "value": "Rev +7.7% | Margin 53.3%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 12.4x)",
-      "light": "YELLOW",
+      "direction": "Fundamental Sehat & Kas Kuat (PER 12.4x)",
+      "light": "GREEN",
       "source": "Laporan Keuangan Kuartalan (IDX/YF)",
       "release_date": "Kuartalan (3 Bulan)",
-      "note": "Free Cash Flow: Rp 0.00 T. Pastikan laba didukung arus kas."
+      "note": "ROE: 21.2% | Op. Cash Flow: Rp -35.78 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     }
-  ]
+  ],
+  "stock_watchlist": {
+    "BBCA": {
+      "ticker": "BBCA",
+      "value": "Rev +7.7% | Margin 53.3%",
+      "direction": "Fundamental Sehat & Kas Kuat (PER 12.4x)",
+      "light": "GREEN",
+      "note": "ROE: 21.2% | Op. Cash Flow: Rp -35.78 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    },
+    "BMRI": {
+      "ticker": "BMRI",
+      "value": "Rev -10.3% | Margin 45.8%",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 5.9x)",
+      "light": "RED",
+      "note": "ROE: 21.8% | Op. Cash Flow: Rp -294.27 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    },
+    "BBRI": {
+      "ticker": "BBRI",
+      "value": "Rev +5.0% | Margin 42.8%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 7.3x)",
+      "light": "YELLOW",
+      "note": "ROE: 18.7% | Op. Cash Flow: Rp -194.06 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    },
+    "ASII": {
+      "ticker": "ASII",
+      "value": "Rev +6.4% | Margin 9.2%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 7.7x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp 22.68 T | ROE: 11.6%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    },
+    "TLKM": {
+      "ticker": "TLKM",
+      "value": "Rev +2.8% | Margin 11.4%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 12.5x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp 32.11 T | ROE: 16.3%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    },
+    "ICBP": {
+      "ticker": "ICBP",
+      "value": "Rev +21.0% | Margin 10.0%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 10.0x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp 7.01 T | ROE: 13.5%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    },
+    "BUVA": {
+      "ticker": "BUVA",
+      "value": "Rev +15.7% | Margin 7.7%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 311.1x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp -0.04 T | ROE: 1.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    },
+    "CDIA": {
+      "ticker": "CDIA",
+      "value": "Rev +5.0% | Margin 44.6%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 42.8x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp -0.00 T | ROE: 6.8%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+    }
+  }
 }
