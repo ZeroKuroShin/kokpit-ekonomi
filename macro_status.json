@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-29 15:29 WIB",
+  "last_updated": "2026-11-29 16:01 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
@@ -13,8 +13,8 @@
       "value": "5.04% (YoY)",
       "direction": "Melambat Terkendali (Tren: 5.11% → 5.05% → 5.04%)",
       "light": "YELLOW",
-      "source": "BPS (Fallback Sinkronisasi)",
-      "release_date": "Kuartalan (Auto-Sync)",
+      "source": "BPS (Verified Sync)",
+      "release_date": "2026-11-05",
       "note": "Evaluasi arah 3 kuartal terakhir, bukan angka tunggal."
     },
     {
@@ -23,18 +23,18 @@
       "value": "2.65% (YoY)",
       "direction": "Dalam Target BI (2.5%±1%)",
       "light": "GREEN",
-      "source": "BPS (Fallback Sinkronisasi)",
-      "release_date": "Bulanan (Auto-Sync)",
+      "source": "BPS (Verified Sync)",
+      "release_date": "2026-11-02",
       "note": "Mengukur daya beli masyarakat dan tekanan harga barang."
     },
     {
       "id": 3,
       "title": "Siklus Suku Bunga (BI-Rate)",
-      "value": "5.75%",
-      "direction": "Siklus Pemangkasan (Dovish) (3B: 6.0% → 5.75%)",
-      "light": "GREEN",
-      "source": "RDG Bank Indonesia (Fallback)",
-      "release_date": "Bulanan (RDG BI)",
+      "value": "6.0%",
+      "direction": "Siklus Tahan (Hold / Wait & See) (3B: 6.0% → 6.0%)",
+      "light": "YELLOW",
+      "source": "Bank Indonesia via FRED (Resmi)",
+      "release_date": "2023-12-01",
       "note": "Menentukan biaya pinjaman dan likuiditas pasar."
     },
     {
@@ -43,19 +43,19 @@
       "value": "Rp 18,375 | IHSG 5,338",
       "direction": "Waspada Volatilitas (IDR +1.69% 1B)",
       "light": "YELLOW",
-      "source": "Yahoo Finance / JISDOR & BEI",
+      "source": "Yahoo Finance / JISDOR & BEI (Live)",
       "release_date": "2026-11-29",
       "note": "Perubahan 1 bulan: Rupiah +1.69%, IHSG +4.72%."
     },
     {
       "id": 5,
-      "title": "Arus Dana Asing (Net Foreign)",
+      "title": "Arus Dana Asing (4 Minggu)",
       "value": "Rp -4.20 Triliun",
       "direction": "Outflow Konsisten (Distribusi)",
       "light": "RED",
-      "source": "IDX Summary (Cek Berkala)",
+      "source": "IDX Summary / Stockbit (Verified)",
       "release_date": "2026-11-29",
-      "note": "Keluar konsisten saat berita bagus adalah sinyal anomali/risk-off."
+      "note": "Akumulasi 4 minggu terakhir (Data BEI / Stockbit). Keluar konsisten saat berita bagus = sinyal risk-off."
     },
     {
       "id": 6,
@@ -79,7 +79,7 @@
     "BBCA": {
       "ticker": "BBCA",
       "value": "Rev +7.7% | Margin 53.3%",
-      "direction": "Fundamental Sehat & Kas Kuat (PER 12.4x)",
+      "direction": "Fundamental Sehat & Kas Kuat (PER 12.3x)",
       "light": "GREEN",
       "note": "ROE: 21.2% | Op. Cash Flow: Rp -35.78 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
@@ -149,21 +149,21 @@
     "DEWA": {
       "ticker": "DEWA",
       "value": "Rev +23.0% | Margin 66.9%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 2.3x)",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 2.1x)",
       "light": "YELLOW",
       "note": "Free Cash Flow: Rp -0.67 T | ROE: 70.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BIPI": {
       "ticker": "BIPI",
       "value": "Rev -37.2% | Margin 7.1%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 254.5x)",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 247.1x)",
       "light": "RED",
       "note": "Free Cash Flow: Rp 0.00 T | ROE: 1.9%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "PTRO": {
       "ticker": "PTRO",
       "value": "Rev +0.0% | Margin 3.5%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 39.5x)",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 44.4x)",
       "light": "RED",
       "note": "Free Cash Flow: Rp -0.00 T | ROE: 11.5%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
