@@ -26,10 +26,9 @@ def load_manual_macro():
         }
 
 def fetch_bps_indicator(var_id, fallback_values, fallback_date, label):
-    """Menarik data resmi dari Web API BPS; jika gagal/kosong, gunakan data terverifikasi dari manual_macro.json."""
+    """Menarik data resmi dari Web API BPS; jika gagal/kosong, gunakan manual_macro.json."""
     if BPS_API_KEY:
-        url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var_id}/turvar/0/key/{BPS_API_KEY}/"
-        
+        url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var_id}/key/{BPS_API_KEY}/"
         try:
             resp = requests.get(url, timeout=12).json()
             if resp.get("status") == "OK" and "datacontent" in resp:
@@ -39,25 +38,24 @@ def fetch_bps_indicator(var_id, fallback_values, fallback_date, label):
                     return parsed, "BPS Web API (Resmi Live)", datetime.now().strftime("%Y-%m-%d")
         except Exception as e:
             print(f"⚠️ Info API BPS ({label}): {e}")
-    
+
     return fallback_values, "BPS (Verified Sync)", fallback_date
 
 def fetch_bi_rate_fred(fallback_3m):
-    """Menarik BI-Rate resmi Indonesia dari FRED CSV API (Gratis, Tanpa Key, Anti-Blokir)."""
+    """Menarik BI-Rate dari FRED hanya jika datanya masih tahun berjalan; jika kadaluarsa pakai manual_macro.json."""
     url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCB01IDM156N"
     try:
         resp = requests.get(url, timeout=12)
         if resp.status_code == 200 and "IRSTCB01IDM156N" in resp.text:
             reader = csv.reader(io.StringIO(resp.text))
-            next(reader) # Lewati header
+            next(reader)
             valid_rows = [(row[0], float(row[1])) for row in reader if len(row) >= 2 and row[1] not in ("", ".")]
-            if len(valid_rows) >= 3:
+            if len(valid_rows) >= 3 and valid_rows[-1][0].startswith(str(datetime.now().year)):
                 latest_3_vals = [round(r[1], 2) for r in valid_rows[-3:]]
-                latest_date = valid_rows[-1][0]
-                return latest_3_vals, "Bank Indonesia via FRED (Resmi)", latest_date
+                return latest_3_vals, "Bank Indonesia via FRED (Resmi)", valid_rows[-1][0]
     except Exception as e:
         print(f"⚠️ Info FRED BI-Rate: {e}")
-    
+
     return fallback_3m, "RDG Bank Indonesia (Verified Sync)", "Bulanan (RDG BI)"
 
 def get_market_data():
