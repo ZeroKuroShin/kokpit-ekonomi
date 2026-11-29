@@ -24,7 +24,7 @@ jobs:
 
       - name: 3. Install Dependencies
         run: |
-          pip install yfinance requests
+          pip install yfinance requests beautifulsoup4
 
       - name: 4. Jalankan Skrip Kokpit
         env:
