@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-29 14:55 WIB",
+  "last_updated": "2026-11-29 15:29 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
@@ -13,7 +13,7 @@
       "value": "5.04% (YoY)",
       "direction": "Melambat Terkendali (Tren: 5.11% → 5.05% → 5.04%)",
       "light": "YELLOW",
-      "source": "BPS (Berita Resmi Statistik)",
+      "source": "BPS (Fallback Sinkronisasi)",
       "release_date": "Kuartalan (Auto-Sync)",
       "note": "Evaluasi arah 3 kuartal terakhir, bukan angka tunggal."
     },
@@ -23,7 +23,7 @@
       "value": "2.65% (YoY)",
       "direction": "Dalam Target BI (2.5%±1%)",
       "light": "GREEN",
-      "source": "BPS (Berita Resmi Statistik)",
+      "source": "BPS (Fallback Sinkronisasi)",
       "release_date": "Bulanan (Auto-Sync)",
       "note": "Mengukur daya beli masyarakat dan tekanan harga barang."
     },
@@ -33,8 +33,8 @@
       "value": "5.75%",
       "direction": "Siklus Pemangkasan (Dovish) (3B: 6.0% → 5.75%)",
       "light": "GREEN",
-      "source": "RDG Bank Indonesia",
-      "release_date": "Bulanan (Minggu ke-3)",
+      "source": "RDG Bank Indonesia (Fallback)",
+      "release_date": "Bulanan (RDG BI)",
       "note": "Menentukan biaya pinjaman dan likuiditas pasar."
     },
     {
@@ -49,23 +49,23 @@
     },
     {
       "id": 5,
-      "title": "Arus Dana Asing (4 Minggu)",
+      "title": "Arus Dana Asing (Net Foreign)",
       "value": "Rp -4.20 Triliun",
       "direction": "Outflow Konsisten (Distribusi)",
       "light": "RED",
-      "source": "IDX Summary (BEI)",
-      "release_date": "Akumulasi Mingguan/Bulanan",
+      "source": "IDX Summary (Cek Berkala)",
+      "release_date": "2026-11-29",
       "note": "Keluar konsisten saat berita bagus adalah sinyal anomali/risk-off."
     },
     {
       "id": 6,
-      "title": "Fundamental Saham (BBCA)",
-      "value": "Rev +7.7% | Margin 53.3%",
-      "direction": "Fundamental Sehat & Kas Kuat (PER 12.4x)",
-      "light": "GREEN",
+      "title": "Fundamental Saham (IHSG)",
+      "value": "5,338 (-18.1% 3B)",
+      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,545",
+      "light": "RED",
       "source": "Laporan Keuangan Kuartalan (IDX/YF)",
       "release_date": "Kuartalan (3 Bulan)",
-      "note": "ROE: 21.2% | Op. Cash Flow: Rp -35.78 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "note": "Tolok ukur tren indeks pasar gabungan selama 3 bulan terakhir (bukan fundamental emiten tunggal)."
     }
   ],
   "stock_watchlist": {
@@ -173,48 +173,6 @@
       "direction": "Kinerja Melambat / Kas Tertekan (PER 378.3x)",
       "light": "RED",
       "note": "Free Cash Flow: Rp -0.00 T | ROE: 3.8%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
-    },
-    "BUMI": {
-      "ticker": "BUMI",
-      "value": "Rev +59.6% | Margin 10.9%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 25.5x)",
-      "light": "YELLOW",
-      "note": "Free Cash Flow: Rp -0.00 T | ROE: 8.1%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
-    },
-    "BRMS": {
-      "ticker": "BRMS",
-      "value": "Rev +14.4% | Margin 15.4%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 75.2x)",
-      "light": "YELLOW",
-      "note": "Free Cash Flow: Rp -0.00 T | ROE: 3.5%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
-    },
-    "AADI": {
-      "ticker": "AADI",
-      "value": "Rev +16.8% | Margin 16.3%",
-      "direction": "Fundamental Sehat & Kas Kuat (PER 5.6x)",
-      "light": "GREEN",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 24.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
-    },
-    "ADRO": {
-      "ticker": "ADRO",
-      "value": "Rev +84.0% | Margin 27.3%",
-      "direction": "Fundamental Sehat & Kas Kuat (PER 6.1x)",
-      "light": "GREEN",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 14.2%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
-    },
-    "CUAN": {
-      "ticker": "CUAN",
-      "value": "Rev +12.0% | Margin 6.3%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 25.7x)",
-      "light": "YELLOW",
-      "note": "Free Cash Flow: Rp -0.00 T | ROE: 30.1%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
-    },
-    "INET": {
-      "ticker": "INET",
-      "value": "Rev +2527.3% | Margin 4.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 38.6x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp -0.66 T | ROE: 3.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     }
   }
 }
