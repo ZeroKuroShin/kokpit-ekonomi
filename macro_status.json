@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-29 16:01 WIB",
+  "last_updated": "2026-11-29 16:09 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
@@ -30,11 +30,11 @@
     {
       "id": 3,
       "title": "Siklus Suku Bunga (BI-Rate)",
-      "value": "6.0%",
-      "direction": "Siklus Tahan (Hold / Wait & See) (3B: 6.0% → 6.0%)",
-      "light": "YELLOW",
-      "source": "Bank Indonesia via FRED (Resmi)",
-      "release_date": "2023-12-01",
+      "value": "5.75%",
+      "direction": "Siklus Pemangkasan (Dovish) (3B: 6.0% → 5.75%)",
+      "light": "GREEN",
+      "source": "RDG Bank Indonesia (Verified Sync)",
+      "release_date": "Bulanan (RDG BI)",
       "note": "Menentukan biaya pinjaman dan likuiditas pasar."
     },
     {
