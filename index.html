@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kokpit Ekonomi — Macro & Market Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.08); }
+    }
+    .lamp-blink {
+      animation: pulse-fast 1.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+  <div class="max-w-5xl mx-auto px-4 py-8">
+    <!-- HEADER -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-4 mb-6 gap-2">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span>🚘</span> KOKPIT EKONOMI INDONESIA
+        </h1>
+        <p class="text-sm text-slate-400">Membaca kondisi makro & pasar seperti instrumen mobil</p>
+      </div>
+      <div class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-2 rounded-lg">
+        Update Terakhir: <span id="last-updated" class="text-slate-200 font-semibold">Memuat...</span>
+      </div>
+    </header>
+
+    <!-- MAIN INSTRUMENT CLUSTER (SPEEDOMETER + DIAGNOSA) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+      <!-- Speedometer Gauge -->
+      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center relative shadow-xl">
+        <span class="text-xs uppercase tracking-widest text-slate-400 mb-2">Skor Kesehatan Mesin Ekonomi</span>
+        <div class="w-64 h-36 relative">
+          <canvas id="speedometerChart"></canvas>
+          <div class="absolute inset-x-0 bottom-0 flex flex-col items-center">
+            <span id="gauge-score" class="text-4xl font-extrabold text-white">--</span>
+            <span class="text-[11px] text-slate-400">dari 100 RPM</span>
+          </div>
+        </div>
+
+        <!-- Warning Cluster Strip (Lampu Peringatan Utama) -->
+        <div id="warning-strip" class="mt-5 flex items-center gap-3 bg-slate-950 px-4 py-2 rounded-full border border-slate-800">
+          <!-- Diisi otomatis via JS -->
+        </div>
+      </div>
+
+      <!-- Diagnosa / Conclusion Box -->
+      <div id="verdict-card" class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span id="verdict-badge" class="px-2.5 py-1 text-xs font-bold uppercase rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30">
+              DIAGNOSA SISTEM
+            </span>
+          </div>
+          <h2 id="verdict-headline" class="text-xl sm:text-2xl font-bold text-white leading-snug mb-3">
+            Memuat diagnosa kokpit...
+          </h2>
+          <p id="verdict-summary" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Sedang membaca urutan data dari PDB, Inflasi, Suku Bunga, Rupiah, hingga Arus Dana Asing.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>Aturan Kokpit: Jangan hanya lihat kecepatan (PDB), cek lampu bensin & suhu!</span>
+          <button onclick="loadDashboard()" class="text-sky-400 hover:text-sky-300 font-medium">↻ Refresh Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 PANEL INDIKATOR -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm uppercase tracking-wider text-slate-400 font-semibold">6 Panel Instrumen Utama</h3>
+        <div class="flex items-center gap-4 text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Aman</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Waspada</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Bahaya</span>
+        </div>
+      </div>
+
+      <div id="indicators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Kartu 1 - 6 dirender otomatis dari macro_status.json -->
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let gaugeChart = null;
+
+    const lightStyles = {
+      GREEN: {
+        dot: "bg-emerald-400 shadow-[0_0_12px_#34d399]",
+        border: "border-slate-800 hover:border-emerald-500/40",
+        badge: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
+        label: "AMAN"
+      },
+      YELLOW: {
+        dot: "bg-amber-400 shadow-[0_0_12px_#fbbf24]",
+        border: "border-amber-500/30 hover:border-amber-400/60",
+        badge: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+        label: "WASPADA"
+      },
+      RED: {
+        dot: "bg-rose-500 shadow-[0_0_14px_#f43f5e] lamp-blink",
+        border: "border-rose-500/50 hover:border-rose-500",
+        badge: "bg-rose-500/15 text-rose-400 border-rose-500/40",
+        label: "BAHAYA"
+      }
+    };
+
+    function renderSpeedometer(score) {
+      const ctx = document.getElementById("speedometerChart").getContext("2d");
+      if (gaugeChart) gaugeChart.destroy();
+
+      let needleColor = "#10b981"; // Hijau
+      if (score < 45) needleColor = "#f43f5e"; // Merah
+      else if (score < 75) needleColor = "#f59e0b"; // Kuning
+
+      gaugeChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          datasets: [{
+            data: [score, 100 - score],
+            backgroundColor: [needleColor, "#1e293b"],
+            borderWidth: 0,
+            circumference: 180,
+            rotation: 270,
+            cutout: "78%",
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } }
+        }
+      });
+
+      document.getElementById("gauge-score").textContent = score;
+    }
+
+    async function loadDashboard() {
+      try {
+        // Tambahkan timestamp agar browser tidak menyimpan cache lama
+        const res = await fetch(`./macro_status.json?t=${new Date().getTime()}`);
+        if (!res.ok) throw new Error("Gagal membaca macro_status.json");
+        const data = await res.json();
+
+        document.getElementById("last-updated").textContent = data.last_updated;
+        document.getElementById("verdict-headline").textContent = data.overall_verdict.headline;
+        document.getElementById("verdict-summary").textContent = data.overall_verdict.summary;
+
+        renderSpeedometer(data.overall_verdict.score || 60);
+
+        // Render lampu peringatan mini di bawah speedometer
+        const strip = document.getElementById("warning-strip");
+        strip.innerHTML = data.indicators.map(ind => {
+          const st = lightStyles[ind.light] || lightStyles.YELLOW;
+          return `
+            <div class="flex items-center gap-1.5" title="${ind.title}: ${st.label}">
+              <span class="w-2.5 h-2.5 rounded-full ${st.dot}"></span>
+              <span class="text-[11px] font-mono text-slate-400">#${ind.id}</span>
+            </div>
+          `;
+        }).join("");
+
+        // Render 6 kartu indikator
+        const grid = document.getElementById("indicators-grid");
+        grid.innerHTML = data.indicators.map(ind => {
+          const st = lightStyles[ind.light] || lightStyles.YELLOW;
+          return `
+            <div class="bg-slate-900/90 border ${st.border} rounded-xl p-5 flex flex-col justify-between transition">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <span class="text-xs font-mono text-slate-400">INDIKATOR 0${ind.id}</span>
+                  <div class="flex items-center gap-2 px-2 py-0.5 rounded-full border text-[11px] font-semibold ${st.badge}">
+                    <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+                    ${st.label}
+                  </div>
+                </div>
+
+                <h4 class="text-base font-bold text-white mb-1">${ind.title}</h4>
+                <div class="text-2xl font-extrabold text-sky-400 tracking-tight mb-1">${ind.value}</div>
+                <div class="text-xs font-medium text-slate-300 mb-3">${ind.direction}</div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">${ind.note}</p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 flex flex-col gap-0.5">
+                <span>Sumber: <strong class="text-slate-400 font-medium">${ind.source}</strong></span>
+                <span>Rilis: ${ind.release_date}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById("verdict-headline").textContent = "Error Membaca Data JSON";
+        document.getElementById("verdict-summary").textContent =
+          "Pastikan membuka index.html menggunakan Live Server di VS Code (bukan klik dua kali file HTML secara langsung).";
+      }
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "last_updated": "2026-11-29 20:54 WIB",
+  "overall_verdict": {
+    "status": "DANGER_EXTERNAL",
+    "score": 55,
+    "headline": "Kecepatan Bagus, Tapi Lampu Bensin & Suhu Eksternal Merah!",
+    "summary": "Mesin ekonomi domestik (PDB & Inflasi) masih melaju stabil. NAMUN, tekanan pada Rupiah dan keluarnya dana asing secara konsisten menunjukkan adanya sinyal waspada dari investor global. Jangan terjebak euforia berita baik—pasar saham rentan koreksi jangka pendek. Fokus pada emiten berarus kas kuat."
+  },
+  "indicators": [
+    {
+      "id": 1,
+      "title": "Pertumbuhan Ekonomi (PDB)",
+      "value": "5.04% (YoY)",
+      "direction": "Melambat Terkendali (Tren: 5.11% → 5.05% → 5.04%)",
+      "light": "YELLOW",
+      "source": "BPS (Berita Resmi Statistik)",
+      "release_date": "Kuartalan (Update Otomatis)",
+      "note": "Evaluasi arah 3 kuartal terakhir, bukan angka tunggal."
+    },
+    {
+      "id": 2,
+      "title": "Inflasi (IHK)",
+      "value": "2.65% (YoY)",
+      "direction": "Dalam Target BI (2.5%±1%)",
+      "light": "GREEN",
+      "source": "BPS & Bank Indonesia",
+      "release_date": "Bulanan (Tgl 1-2)",
+      "note": "Mengukur daya beli masyarakat dan tekanan harga barang."
+    },
+    {
+      "id": 3,
+      "title": "Siklus Suku Bunga (BI-Rate)",
+      "value": "5.75%",
+      "direction": "Siklus Pemangkasan (Dovish) (3B: 6.0% → 5.75%)",
+      "light": "GREEN",
+      "source": "RDG Bank Indonesia",
+      "release_date": "Bulanan (Minggu ke-3)",
+      "note": "Menentukan biaya pinjaman dan likuiditas pasar."
+    },
+    {
+      "id": 4,
+      "title": "Stabilitas Rupiah & IHSG",
+      "value": "Rp 18,295 | IHSG 5,338",
+      "direction": "Waspada Volatilitas (IDR +1.24% 1B)",
+      "light": "YELLOW",
+      "source": "Yahoo Finance / JISDOR & BEI",
+      "release_date": "2026-11-29",
+      "note": "Perubahan 1 bulan: Rupiah +1.24%, IHSG +4.72%."
+    },
+    {
+      "id": 5,
+      "title": "Arus Dana Asing (4 Minggu)",
+      "value": "Rp -4.20 Triliun",
+      "direction": "Outflow Konsisten (Distribusi)",
+      "light": "RED",
+      "source": "IDX Summary (BEI)",
+      "release_date": "Akumulasi Mingguan/Bulanan",
+      "note": "Keluar konsisten saat berita bagus adalah sinyal anomali/risk-off."
+    },
+    {
+      "id": 6,
+      "title": "Fundamental Saham (BBCA)",
+      "value": "Rev +7.7% | Margin 53.3%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 12.4x)",
+      "light": "YELLOW",
+      "source": "Laporan Keuangan Kuartalan (IDX/YF)",
+      "release_date": "Kuartalan (3 Bulan)",
+      "note": "Free Cash Flow: Rp 0.00 T. Pastikan laba didukung arus kas."
+    }
+  ]
+}

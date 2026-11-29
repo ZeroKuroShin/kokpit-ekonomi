@@ -1,0 +1,38 @@
+name: Auto Update Kokpit Ekonomi
+
+on:
+  schedule:
+    # Jalan otomatis Senin-Jumat jam 10:15 UTC (17:15 WIB - setelah pasar BEI tutup)
+    - cron: '15 10 * * 1-5'
+  workflow_dispatch: # Tombol manual agar kamu bisa tes jalankan kapan saja di GitHub
+
+permissions:
+  contents: write # Izin agar bot bisa menimpa file macro_status.json
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3. Install Dependencies
+        run: |
+          pip install yfinance requests
+
+      - name: 4. Jalankan Skrip Kokpit
+        run: |
+          python update_kokpit.py
+
+      - name: 5. Simpan & Timpa macro_status.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "Kokpit Bot"
+          git add macro_status.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update data kokpit otomatis [skip ci]" && git push)
