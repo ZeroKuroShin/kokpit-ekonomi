@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30 06:31 WIB",
+  "last_updated": "2026-11-30 23:25 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
@@ -40,12 +40,12 @@
     {
       "id": 4,
       "title": "Stabilitas Rupiah & IHSG",
-      "value": "Rp 18,385 | IHSG 5,390",
-      "direction": "Waspada Volatilitas (IDR +1.74% 1B)",
+      "value": "Rp 18,283 | IHSG 5,338",
+      "direction": "Waspada Volatilitas (IDR +1.18% 1B)",
       "light": "YELLOW",
       "source": "Yahoo Finance / JISDOR & BEI (Live)",
       "release_date": "2026-11-30",
-      "note": "Perubahan 1 bulan: Rupiah +1.74%, IHSG +6.59%."
+      "note": "Perubahan 1 bulan: Rupiah +1.18%, IHSG +4.72%."
     },
     {
       "id": 5,
@@ -60,8 +60,8 @@
     {
       "id": 6,
       "title": "Fundamental Saham (IHSG)",
-      "value": "5,390 (-17.4% 3B)",
-      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,526",
+      "value": "5,338 (-18.2% 3B)",
+      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,545",
       "light": "RED",
       "source": "Laporan Keuangan Kuartalan (IDX/YF)",
       "release_date": "Kuartalan (3 Bulan)",
@@ -71,15 +71,15 @@
   "stock_watchlist": {
     "IHSG": {
       "ticker": "IHSG",
-      "value": "5,390 (-17.4% 3B)",
-      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,526",
+      "value": "5,338 (-18.2% 3B)",
+      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,545",
       "light": "RED",
       "note": "Tolok ukur tren indeks pasar gabungan selama 3 bulan terakhir (bukan fundamental emiten tunggal)."
     },
     "BBCA": {
       "ticker": "BBCA",
       "value": "Rev +7.7% | Margin 53.3%",
-      "direction": "Fundamental Sehat & Kas Kuat (PER 12.4x)",
+      "direction": "Fundamental Sehat & Kas Kuat (PER 12.2x)",
       "light": "GREEN",
       "note": "ROE: 21.2% | Op. Cash Flow: Rp -35.78 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
@@ -107,7 +107,7 @@
     "TLKM": {
       "ticker": "TLKM",
       "value": "Rev +2.8% | Margin 11.4%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 12.9x)",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 12.7x)",
       "light": "YELLOW",
       "note": "Free Cash Flow: Rp 32.11 T | ROE: 16.3%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
@@ -121,21 +121,21 @@
     "BUVA": {
       "ticker": "BUVA",
       "value": "Rev +15.7% | Margin 7.7%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 313.1x)",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 310.0x)",
       "light": "YELLOW",
       "note": "Free Cash Flow: Rp -0.04 T | ROE: 1.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "CDIA": {
       "ticker": "CDIA",
       "value": "Rev +5.0% | Margin 44.6%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 42.8x)",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 42.3x)",
       "light": "YELLOW",
       "note": "Free Cash Flow: Rp -0.00 T | ROE: 6.8%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BREN": {
       "ticker": "BREN",
       "value": "Rev +5.8% | Margin 24.4%",
-      "direction": "Fundamental Sehat & Kas Kuat (PER 117.0x)",
+      "direction": "Fundamental Sehat & Kas Kuat (PER 106.6x)",
       "light": "GREEN",
       "note": "Free Cash Flow: Rp 0.00 T | ROE: 20.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
@@ -149,28 +149,28 @@
     "DEWA": {
       "ticker": "DEWA",
       "value": "Rev +23.0% | Margin 66.9%",
-      "direction": "Tumbuh Moderat / Margin Terjaga (PER 2.4x)",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 2.1x)",
       "light": "YELLOW",
       "note": "Free Cash Flow: Rp -0.67 T | ROE: 70.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BIPI": {
       "ticker": "BIPI",
       "value": "Rev -37.2% | Margin 7.1%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 263.6x)",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 252.9x)",
       "light": "RED",
       "note": "Free Cash Flow: Rp 0.00 T | ROE: 1.9%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "PTRO": {
       "ticker": "PTRO",
       "value": "Rev +0.0% | Margin 3.5%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 43.1x)",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 49.1x)",
       "light": "RED",
       "note": "Free Cash Flow: Rp -0.00 T | ROE: 11.5%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "TPIA": {
       "ticker": "TPIA",
       "value": "Rev +29.8% | Margin 0.7%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 385.5x)",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 394.2x)",
       "light": "RED",
       "note": "Free Cash Flow: Rp -0.00 T | ROE: 3.8%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     }
