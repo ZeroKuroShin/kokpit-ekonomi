@@ -26,16 +26,47 @@ def load_manual_macro():
         }
 
 def fetch_bps_indicator(var_id, fallback_values, fallback_date, label):
-    """Menarik data resmi dari Web API BPS; jika gagal/kosong, gunakan manual_macro.json."""
+    """Menarik data agregat nasional resmi dari Web API BPS dengan filter vervar & periode akurat."""
     if BPS_API_KEY:
-        url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var_id}/key/{BPS_API_KEY}/"
         try:
-            resp = requests.get(url, timeout=12).json()
-            if resp.get("status") == "OK" and "datacontent" in resp:
-                sorted_items = sorted(resp["datacontent"].items(), key=lambda x: x[0])
-                parsed = [round(float(v), 2) for _, v in sorted_items if v is not None][-3:]
+            # 1. Cek kode tahun (th) yang tersedia (misal 125=2025, 126=2026)
+            th_url = f"https://webapi.bps.go.id/v1/api/list/model/th/lang/ind/domain/0000/var/{var_id}/key/{BPS_API_KEY}/"
+            th_resp = requests.get(th_url, timeout=12).json()
+            th_param = "125:126"
+            if th_resp.get("status") == "OK" and "data" in th_resp and len(th_resp["data"]) > 1:
+                latest_th = [str(item["th_id"]) for item in th_resp["data"][1][-2:]]
+                if latest_th:
+                    th_param = ":".join(latest_th)
+
+            # 2. Tarik data tanpa /turvar/0/ agar datacontent terisi penuh
+            data_url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var_id}/th/{th_param}/key/{BPS_API_KEY}/"
+            resp = requests.get(data_url, timeout=12).json()
+
+            if resp.get("status") == "OK" and isinstance(resp.get("datacontent"), dict) and resp["datacontent"]:
+                # Tentukan kode vervar agregat nasional
+                if var_id == 104:
+                    target_vervar = "99003" # C. PRODUK DOMESTIK BRUTO
+                    exclude_turtahun = ("35",) # Kecualikan angka Tahunan, ambil Triwulan I-IV (31-34)
+                else:
+                    # Untuk Inflasi (2249), ambil vervar terakhir (Indonesia / Gabungan 150 Kota)
+                    vervars = resp.get("vervar", [])
+                    target_vervar = str(vervars[-1]["val"]) if vervars else ""
+                    exclude_turtahun = ("13",) # Kecualikan Tahunan, ambil Jan-Des (1-12)
+
+                filtered = []
+                for k, v in resp["datacontent"].items():
+                    if v is not None and k.startswith(target_vervar):
+                        # 2 digit terakhir adalah turtahun (periode bulan/triwulan)
+                        if not k.endswith(exclude_turtahun):
+                            filtered.append((k, round(float(v), 2)))
+
+                # Urutkan kronologis berdasarkan kunci periode BPS dan ambil 3 rilis terakhir
+                filtered.sort(key=lambda x: x[0])
+                parsed = [val for _, val in filtered[-3:]]
+
                 if len(parsed) >= 3:
-                    return parsed, "BPS Web API (Resmi Live)", datetime.now().strftime("%Y-%m-%d")
+                    rel_date = resp.get("last_update", datetime.now().strftime("%Y-%m-%d"))[:10]
+                    return parsed, "BPS Web API (Resmi Live)", rel_date
         except Exception as e:
             print(f"⚠️ Info API BPS ({label}): {e}")
 
