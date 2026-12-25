@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24 17:16 WIB",
+  "last_updated": "2026-12-25 17:14 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
@@ -40,12 +40,12 @@
     {
       "id": 4,
       "title": "Stabilitas Rupiah & IHSG",
-      "value": "Rp 18,347 | IHSG 5,189",
-      "direction": "Stabil & Kondusif (IDR +0.73% 1B)",
+      "value": "Rp 18,425 | IHSG 5,189",
+      "direction": "Stabil & Kondusif (IDR +1.00% 1B)",
       "light": "GREEN",
       "source": "Yahoo Finance / JISDOR & BEI (Live)",
-      "release_date": "2026-12-24",
-      "note": "Perubahan 1 bulan: Rupiah +0.73%, IHSG -1.00%."
+      "release_date": "2026-12-25",
+      "note": "Perubahan 1 bulan: Rupiah +1.00%, IHSG -1.00%."
     },
     {
       "id": 5,
@@ -78,101 +78,101 @@
     },
     "BBCA": {
       "ticker": "BBCA",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +7.7% | Margin 53.3%",
+      "direction": "Fundamental Sehat & Kas Kuat (PER 12.3x)",
+      "light": "GREEN",
+      "note": "ROE: 21.2% | Op. Cash Flow: Rp -35.78 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BMRI": {
       "ticker": "BMRI",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
+      "value": "Rev -10.3% | Margin 45.8%",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 5.7x)",
       "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "note": "ROE: 21.8% | Op. Cash Flow: Rp -294.27 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BBRI": {
       "ticker": "BBRI",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +5.0% | Margin 42.8%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 7.1x)",
+      "light": "YELLOW",
+      "note": "ROE: 18.7% | Op. Cash Flow: Rp -194.06 T. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "ASII": {
       "ticker": "ASII",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +6.4% | Margin 9.2%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 7.6x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp 22.68 T | ROE: 11.6%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "TLKM": {
       "ticker": "TLKM",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +2.8% | Margin 11.4%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 13.4x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp 32.11 T | ROE: 16.3%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "VKTR": {
       "ticker": "VKTR",
-      "value": "Rev +0.0% | Margin 0.0%",
+      "value": "Rev +38.1% | Margin -0.8%",
       "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
       "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "note": "Free Cash Flow: Rp -0.10 T | ROE: 0.4%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BUVA": {
       "ticker": "BUVA",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +15.7% | Margin 7.7%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 315.2x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp -0.04 T | ROE: 1.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "CDIA": {
       "ticker": "CDIA",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +5.0% | Margin 44.6%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 35.1x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp -0.00 T | ROE: 6.8%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BREN": {
       "ticker": "BREN",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +5.8% | Margin 24.4%",
+      "direction": "Fundamental Sehat & Kas Kuat (PER 134.6x)",
+      "light": "GREEN",
+      "note": "Free Cash Flow: Rp 0.00 T | ROE: 20.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BRPT": {
       "ticker": "BRPT",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
+      "value": "Rev +28.8% | Margin 1.3%",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 26.5x)",
       "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "note": "Free Cash Flow: Rp -0.00 T | ROE: 6.3%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "DEWA": {
       "ticker": "DEWA",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +23.0% | Margin 66.9%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 2.1x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp -0.67 T | ROE: 70.7%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "BIPI": {
       "ticker": "BIPI",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
+      "value": "Rev -37.2% | Margin 7.1%",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 234.4x)",
       "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "note": "Free Cash Flow: Rp 0.00 T | ROE: 1.9%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "PTRO": {
       "ticker": "PTRO",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
-      "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "value": "Rev +17.4% | Margin 18.0%",
+      "direction": "Tumbuh Moderat / Margin Terjaga (PER 50.4x)",
+      "light": "YELLOW",
+      "note": "Free Cash Flow: Rp -0.00 T | ROE: 50.2%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     },
     "TPIA": {
       "ticker": "TPIA",
-      "value": "Rev +0.0% | Margin 0.0%",
-      "direction": "Kinerja Melambat / Kas Tertekan (PER 0.0x)",
+      "value": "Rev +29.8% | Margin 0.7%",
+      "direction": "Kinerja Melambat / Kas Tertekan (PER 376.8x)",
       "light": "RED",
-      "note": "Free Cash Flow: Rp 0.00 T | ROE: 0.0%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
+      "note": "Free Cash Flow: Rp -0.00 T | ROE: 3.8%. Pastikan pertumbuhan laba sejalan dengan kualitas kas."
     }
   }
 }
