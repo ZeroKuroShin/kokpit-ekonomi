@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30 21:41 WIB",
+  "last_updated": "2026-12-31 17:54 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
@@ -40,12 +40,12 @@
     {
       "id": 4,
       "title": "Stabilitas Rupiah & IHSG",
-      "value": "Rp 18,458 | IHSG 5,121",
-      "direction": "Waspada Volatilitas (IDR +0.59% 1B)",
+      "value": "Rp 18,491 | IHSG 5,151",
+      "direction": "Waspada Volatilitas (IDR +1.33% 1B)",
       "light": "YELLOW",
       "source": "Yahoo Finance / JISDOR & BEI (Live)",
-      "release_date": "2026-12-30",
-      "note": "Perubahan 1 bulan: Rupiah +0.59%, IHSG -2.32%."
+      "release_date": "2026-12-31",
+      "note": "Perubahan 1 bulan: Rupiah +1.33%, IHSG -3.50%."
     },
     {
       "id": 5,
@@ -60,8 +60,8 @@
     {
       "id": 6,
       "title": "Fundamental Saham (IHSG)",
-      "value": "5,121 (-15.7% 3B)",
-      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,219",
+      "value": "5,151 (-15.1% 3B)",
+      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,222",
       "light": "RED",
       "source": "Laporan Keuangan Kuartalan (IDX/YF)",
       "release_date": "Kuartalan (3 Bulan)",
@@ -71,8 +71,8 @@
   "stock_watchlist": {
     "IHSG": {
       "ticker": "IHSG",
-      "value": "5,121 (-15.7% 3B)",
-      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,219",
+      "value": "5,151 (-15.1% 3B)",
+      "direction": "Downtrend (Di Bawah MA-50) | MA-50: 5,222",
       "light": "RED",
       "note": "Tolok ukur tren indeks pasar gabungan selama 3 bulan terakhir (bukan fundamental emiten tunggal)."
     },
