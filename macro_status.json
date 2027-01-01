@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31 17:54 WIB",
+  "last_updated": "2027-01-01 18:13 WIB",
   "overall_verdict": {
     "status": "DANGER_EXTERNAL",
     "score": 55,
@@ -40,12 +40,12 @@
     {
       "id": 4,
       "title": "Stabilitas Rupiah & IHSG",
-      "value": "Rp 18,491 | IHSG 5,151",
-      "direction": "Waspada Volatilitas (IDR +1.33% 1B)",
-      "light": "YELLOW",
+      "value": "Rp 18,418 | IHSG 5,151",
+      "direction": "Tertekan Tajam (IDR +3.17% 1B)",
+      "light": "RED",
       "source": "Yahoo Finance / JISDOR & BEI (Live)",
-      "release_date": "2026-12-31",
-      "note": "Perubahan 1 bulan: Rupiah +1.33%, IHSG -3.50%."
+      "release_date": "2027-01-01",
+      "note": "Perubahan 1 bulan: Rupiah +3.17%, IHSG -3.50%."
     },
     {
       "id": 5,
